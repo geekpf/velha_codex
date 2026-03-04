@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jogo da Velha Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <main class="app">
+      <header class="top-bar card">
+        <div>
+          <h1>Jogo da Velha <span>Pro</span></h1>
+          <p>Moderno, personalizável e com IA.</p>
+        </div>
+        <div class="status-pill" id="turnPill">Vez de X</div>
+      </header>
+
+      <section class="layout">
+        <aside class="panel card">
+          <h2>Configurações</h2>
+
+          <label class="field">
+            <span>Modo de jogo</span>
+            <select id="gameMode">
+              <option value="pvp">2 Jogadores</option>
+              <option value="ai">Jogador vs IA</option>
+            </select>
+          </label>
+
+          <label class="field" id="difficultyField">
+            <span>Dificuldade da IA</span>
+            <select id="difficulty">
+              <option value="easy">Fácil</option>
+              <option value="medium">Média</option>
+              <option value="hard">Difícil</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Tamanho do tabuleiro</span>
+            <select id="boardSize">
+              <option value="3">3x3 (clássico)</option>
+              <option value="4">4x4</option>
+            </select>
+          </label>
+
+          <label class="field inline-switch">
+            <span>Ativar temporizador por jogada (10s)</span>
+            <input id="timerToggle" type="checkbox" />
+          </label>
+
+          <label class="field">
+            <span>Tema</span>
+            <select id="themeSelect">
+              <option value="neon">Neon</option>
+              <option value="sunset">Sunset</option>
+              <option value="forest">Forest</option>
+            </select>
+          </label>
+
+          <div class="controls">
+            <button id="newMatchBtn" class="btn primary">Nova partida</button>
+            <button id="resetScoreBtn" class="btn ghost">Zerar placar</button>
+          </div>
+        </aside>
+
+        <section class="game-area">
+          <div class="scoreboard card">
+            <article>
+              <h3>Jogador X</h3>
+              <p id="scoreX">0</p>
+            </article>
+            <article>
+              <h3>Empates</h3>
+              <p id="scoreDraw">0</p>
+            </article>
+            <article>
+              <h3>Jogador O</h3>
+              <p id="scoreO">0</p>
+            </article>
+          </div>
+
+          <div class="timer-wrap card" id="timerWrap">
+            <span>Tempo restante:</span>
+            <strong id="timerText">10s</strong>
+            <div class="timer-bar"><div id="timerProgress"></div></div>
+          </div>
+
+          <div class="board card" id="board" aria-label="Tabuleiro do jogo"></div>
+
+          <div class="actions">
+            <button id="undoBtn" class="btn ghost">Desfazer</button>
+            <button id="hintBtn" class="btn">Dica</button>
+          </div>
+
+          <div class="announcement card" id="announcement">Boa sorte! Clique em uma casa para começar.</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
